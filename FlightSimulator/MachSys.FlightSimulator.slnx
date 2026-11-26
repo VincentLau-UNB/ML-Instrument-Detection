@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="ConsoleDebug/ConsoleDebug.csproj" Id="978ed0bf-6acf-4b2e-ab70-e7f4901f1a9b" />
+  <Project Path="DatAnnotationViewer/DatAnnotationViewer.csproj" />
+  <Project Path="InstrumentPlotter/InstrumentPlotter.csproj" />
+  <Project Path="SampleImageCollector/SampleImageCollector.csproj" Id="e1cac911-77e3-47ce-ae8f-4a47bc6de989" />
+  <Project Path="VirtualDesktopCaptureTest/VirtualDesktopCaptureTest.csproj" />
+  <Project Path="XPlane/XPlane.csproj" />
+</Solution>

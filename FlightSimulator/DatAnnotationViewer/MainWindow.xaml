@@ -1,0 +1,202 @@
+<Window x:Class="DatAnnotationViewer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DAT Annotation Viewer"
+        Width="1440" Height="880" MinWidth="1000" MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI"
+        Background="#F1F4F8">
+    <Window.Resources>
+        <Style x:Key="PanelCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderBrush" Value="#E0E6EF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style x:Key="SideHeading" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#233148"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="74"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="36"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top toolbar -->
+        <Border Grid.Row="0" Background="White" BorderBrush="#E0E6EF" BorderThickness="0,0,0,1">
+            <DockPanel Margin="22,0" LastChildFill="True">
+                <Button DockPanel.Dock="Right" Content="Open Another DAT…" Width="165" Height="36"
+                        VerticalAlignment="Center" Background="#2257BA" Foreground="White"
+                        BorderThickness="0" FontWeight="SemiBold" Cursor="Hand"
+                        Click="OpenDat_Click"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="DAT Annotation Viewer" FontSize="21" FontWeight="Bold" Foreground="#1E293B"/>
+                    <TextBlock x:Name="DatPathText" FontSize="11" Margin="0,5,0,0" Foreground="#66758C"
+                               TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="265" MinWidth="210"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*" MinWidth="350"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="255" MinWidth="210"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Image list on the left -->
+            <Border Grid.Column="0" Style="{StaticResource PanelCard}" Padding="12">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock Text="Images" Style="{StaticResource SideHeading}" Margin="2,3,0,10"/>
+                        <TextBox x:Name="SearchBox" Height="34" Padding="9,7"
+                                 ToolTip="Search by file name, path, or label"
+                                 TextChanged="SearchBox_TextChanged"/>
+                        <TextBlock Text="Filter by file name, path, or label" FontSize="11" Foreground="#8792A2" Margin="2,6,0,12"/>
+                    </StackPanel>
+                    <ListBox x:Name="ImageList" BorderThickness="0" Background="Transparent"
+                             SelectionChanged="ImageList_SelectionChanged" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding" Value="9,8"/>
+                                <Setter Property="Margin" Value="0,2"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel ToolTip="{Binding FullPath}">
+                                    <TextBlock Text="{Binding DisplayName}" Foreground="#25344B" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding AnnotationCountText}" Foreground="#778499" FontSize="11" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <GridSplitter Grid.Column="1" Width="6" Background="Transparent" HorizontalAlignment="Stretch"/>
+
+            <!-- Preview image and overlay canvas share the same display size -->
+            <Border Grid.Column="2" Style="{StaticResource PanelCard}" Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Margin="2,0,2,12" LastChildFill="True">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock x:Name="ZoomText" Text="—" MinWidth="49"
+                                       Foreground="#596980" FontSize="12" TextAlignment="Right"
+                                       VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <Button Content="Fit" Width="42" Height="27" Margin="0,0,5,0"
+                                    ToolTip="Fit the entire image in the preview" Click="FitZoom_Click"/>
+                            <Button Content="100%" Width="52" Height="27"
+                                    ToolTip="Show original image pixels at 100%" Click="ActualSizeZoom_Click"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock x:Name="ImageTitle" Text="No Image Selected" Style="{StaticResource SideHeading}"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="ImageMeta" Margin="0,5,0,0" FontSize="12" Foreground="#708096"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Grid.Row="1" Background="#18222F" CornerRadius="5" ClipToBounds="True">
+                        <Grid x:Name="PreviewHost" SizeChanged="PreviewHost_SizeChanged" ClipToBounds="True">
+                            <!-- No RenderTransform is used on the overlay: the coordinates change
+                                 with zoom but StrokeThickness remains constant in screen DIPs. -->
+                            <ScrollViewer x:Name="PreviewScroller" Background="Transparent"
+                                          HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                                          PreviewMouseWheel="PreviewScroller_PreviewMouseWheel"
+                                          PreviewMouseLeftButtonDown="PreviewScroller_PreviewMouseLeftButtonDown"
+                                          PreviewMouseMove="PreviewScroller_PreviewMouseMove"
+                                          PreviewMouseLeftButtonUp="PreviewScroller_PreviewMouseLeftButtonUp"
+                                          LostMouseCapture="PreviewScroller_LostMouseCapture">
+                                <Canvas x:Name="PreviewSurface">
+                                    <Grid x:Name="ImageLayer" ClipToBounds="True" Visibility="Collapsed" Cursor="SizeAll">
+                                        <Image x:Name="PreviewImage" Stretch="Fill"
+                                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        <Canvas x:Name="OverlayCanvas" IsHitTestVisible="False" ClipToBounds="True"/>
+                                    </Grid>
+                                </Canvas>
+                            </ScrollViewer>
+                            <TextBlock x:Name="EmptyMessage" Text="Select an image to preview"
+                                       Foreground="#BBC9DB" FontSize="15" TextAlignment="Center"
+                                       TextWrapping="Wrap" Margin="30" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" IsHitTestVisible="False"/>
+                        </Grid>
+                    </Border>
+                    <TextBlock Grid.Row="2" Margin="3,10,0,0" Foreground="#7A889B" FontSize="11"
+                               Text="Mouse wheel: zoom around pointer. Drag image: pan. Scrollbars: pan. Fit: reset view. Overlays never modify image files."
+                               TextWrapping="Wrap"/>
+                </Grid>
+            </Border>
+
+            <GridSplitter Grid.Column="3" Width="6" Background="Transparent" HorizontalAlignment="Stretch"/>
+
+            <!-- Label color legend and annotation details -->
+            <Border Grid.Column="4" Style="{StaticResource PanelCard}" Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="Display Options" Style="{StaticResource SideHeading}" Margin="2,3,0,12"/>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="2,0,0,17">
+                        <CheckBox x:Name="ShowCrosses" Content="Crosshairs" IsChecked="True" Margin="0,0,17,0"
+                                  Checked="OverlayOption_Changed" Unchecked="OverlayOption_Changed"/>
+                        <CheckBox x:Name="ShowRectangles" Content="Bounding Boxes" IsChecked="True"
+                                  Checked="OverlayOption_Changed" Unchecked="OverlayOption_Changed"/>
+                    </StackPanel>
+                    <TextBlock Grid.Row="2" Text="Label Colors" Style="{StaticResource SideHeading}" Margin="2,0,0,9"/>
+                    <ItemsControl Grid.Row="3" x:Name="LegendList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="3,4" LastChildFill="True">
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding CountText}" Foreground="#8A95A5" FontSize="11"/>
+                                    <Rectangle DockPanel.Dock="Left" Fill="{Binding ColorBrush}" Width="12" Height="12" RadiusX="2" RadiusY="2" Margin="0,2,9,0"/>
+                                    <TextBlock Text="{Binding Name}" Foreground="#26354B" TextTrimming="CharacterEllipsis"/>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Grid.Row="4" Text="Annotations" Style="{StaticResource SideHeading}" Margin="2,22,0,9"/>
+                    <ListBox Grid.Row="5" x:Name="AnnotationList" BorderThickness="0" Background="Transparent"
+                             SelectionChanged="AnnotationList_SelectionChanged"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="1,5,1,8" ToolTip="Select to highlight the corresponding crosshair and bounding box">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="11" Height="11" Fill="{Binding ColorBrush}" Margin="0,2,8,0"/>
+                                        <TextBlock Text="{Binding TagName}" FontWeight="SemiBold" Foreground="#29384E"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding CenterText}" FontSize="11" Foreground="#66758C" Margin="0,5,0,0"/>
+                                    <TextBlock Text="{Binding BoxText}" FontSize="11" Foreground="#66758C" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="#E0E6EF" BorderThickness="0,1,0,0">
+            <TextBlock x:Name="StatusText" Margin="18,0" VerticalAlignment="Center"
+                       FontSize="12" Foreground="#53647B" Text="Ready" TextTrimming="CharacterEllipsis"/>
+        </Border>
+    </Grid>
+</Window>
