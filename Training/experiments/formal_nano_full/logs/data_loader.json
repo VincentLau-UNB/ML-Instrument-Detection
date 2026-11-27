@@ -1,0 +1,13 @@
+{
+  "sampler_class": "RandomSampler",
+  "unique_batch_shapes_hw": [
+    [
+      736,
+      1280
+    ]
+  ],
+  "batch_sampler_class": "_RepeatSampler",
+  "dataset_rect": true,
+  "batch_size": 16,
+  "shuffle_note": "Verify effective shuffle in your installed Ultralytics; uniform image shapes permit rectangular batches with shuffling in modern versions."
+}

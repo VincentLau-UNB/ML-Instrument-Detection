@@ -1,0 +1,93 @@
+2026-11-23 03:39:37,862 INFO Ultralytics 8.4.216 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA RTX 4000 Ada Generation, 20019MiB)
+2026-11-23 03:39:37,909 INFO [34m[1mengine/trainer: [0magnostic_nms=False, amp=True, angle=1.0, augment=False, augmentations=[], auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, channels_last=None, classes=None, close_mosaic=0, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=True, cutmix=0.0, data=/workspace/ExperimentCode/experiments/formal_nano_full/dataset/loader.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dgrad=0.5, dis=6.0, distill_model=None, dlam=1.0, dlog=1.0, dnn=False, dropout=0.0, dynamic=False, embed=None, epochs=40, erasing=0.4, exist_ok=True, fliplr=0.0, flipud=0.0, format=torchscript, fraction=1.0, freeze=0, hsv_h=0.0, hsv_s=0.0, hsv_v=0.1, imgsz=1280, iou=None, kobj=1.0, line_width=None, lr0=0.001, lrf=0.01, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolo26n.pt, momentum=0.937, mosaic=0.0, multi_scale=0.0, name=formal_nano_full, nbs=64, nms=None, opset=None, optimize=False, optimizer=AdamW, overlap_mask=True, patience=10, perspective=0.0, plots=False, pose=12.0, pretrained=True, profile=False, project=/workspace/ExperimentCode/experiments, quantize=None, rect=True, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/workspace/ExperimentCode/experiments/formal_nano_full, save_frames=False, save_json=False, save_period=10, save_txt=False, scale=0.0, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, tile=False, time=None, tracker=tracktrack.yaml, translate=0.0, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=1.0, warmup_momentum=0.8, weight_decay=0.0005, workers=4, workspace=None
+2026-11-23 03:39:38,010 INFO Overriding model.yaml nc=80 with nc=6
+2026-11-23 03:39:38,011 INFO 
+                   from  n    params  module                                       arguments                     
+2026-11-23 03:39:38,012 INFO   0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]                 
+2026-11-23 03:39:38,012 INFO   1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]                
+2026-11-23 03:39:38,013 INFO   2                  -1  1      6640  ultralytics.nn.modules.block.C3k2            [32, 64, 1, False, 0.25]      
+2026-11-23 03:39:38,014 INFO   3                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+2026-11-23 03:39:38,016 INFO   4                  -1  1     26080  ultralytics.nn.modules.block.C3k2            [64, 128, 1, False, 0.25]     
+2026-11-23 03:39:38,017 INFO   5                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+2026-11-23 03:39:38,021 INFO   6                  -1  1     87040  ultralytics.nn.modules.block.C3k2            [128, 128, 1, True]           
+2026-11-23 03:39:38,023 INFO   7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]              
+2026-11-23 03:39:38,031 INFO   8                  -1  1    346112  ultralytics.nn.modules.block.C3k2            [256, 256, 1, True]           
+2026-11-23 03:39:38,032 INFO   9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5, 3, True]        
+2026-11-23 03:39:38,035 INFO  10                  -1  1    249728  ultralytics.nn.modules.block.C2PSA           [256, 256, 1]                 
+2026-11-23 03:39:38,035 INFO  11                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+2026-11-23 03:39:38,035 INFO  12             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+2026-11-23 03:39:38,040 INFO  13                  -1  1    119808  ultralytics.nn.modules.block.C3k2            [384, 128, 1, True]           
+2026-11-23 03:39:38,040 INFO  14                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+2026-11-23 03:39:38,040 INFO  15             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+2026-11-23 03:39:38,044 INFO  16                  -1  1     34304  ultralytics.nn.modules.block.C3k2            [256, 64, 1, True]            
+2026-11-23 03:39:38,044 INFO  17                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+2026-11-23 03:39:38,044 INFO  18            [-1, 13]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+2026-11-23 03:39:38,048 INFO  19                  -1  1     95232  ultralytics.nn.modules.block.C3k2            [192, 128, 1, True]           
+2026-11-23 03:39:38,050 INFO  20                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+2026-11-23 03:39:38,050 INFO  21            [-1, 10]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+2026-11-23 03:39:38,057 INFO  22                  -1  1    463104  ultralytics.nn.modules.block.C3k2            [384, 256, 1, True, 0.5, True]
+2026-11-23 03:39:38,078 INFO  23        [16, 19, 22]  1    243516  ultralytics.nn.modules.head.Detect           [6, 1, True, [64, 128, 256]]  
+2026-11-23 03:39:39,661 INFO YOLO26n summary: 260 layers, 2,506,140 parameters, 2,506,140 gradients, 5.9 GFLOPs
+2026-11-23 03:39:39,661 INFO 
+2026-11-23 03:39:39,867 INFO Transferred 696/708 items from pretrained weights
+2026-11-23 03:39:39,983 INFO [34m[1mAMP: [0mrunning Automatic Mixed Precision (AMP) checks...
+2026-11-23 03:39:44,504 INFO [34m[1mAMP: [0mchecks passed ✅
+2026-11-23 03:39:47,221 INFO [34m[1moptimizer:[0m AdamW(lr=0.001, momentum=0.937) with parameter groups 114 weight(decay=0.0), 126 weight(decay=0.0005), 126 bias(decay=0.0)
+2026-11-23 03:39:47,552 INFO Using 8000 train, 1000 val images for fraction=1.0 at imgsz=1280
+Using 4 dataloader workers
+Logging results to [1m/workspace/ExperimentCode/experiments/formal_nano_full[0m
+Starting training for 40 epochs...
+2026-11-23 03:39:52,454 INFO 
+      Epoch    GPU_mem   box_loss   cls_loss    l1_loss  Instances       Size
+2026-11-23 03:41:26,551 INFO                    all       1000       6000          1          1      0.995      0.995
+2026-11-23 03:41:27,259 INFO 
+      Epoch    GPU_mem   box_loss   cls_loss    l1_loss  Instances       Size
+2026-11-23 03:42:51,843 INFO                    all       1000       6000          1          1      0.995      0.995
+2026-11-23 03:42:52,351 INFO 
+      Epoch    GPU_mem   box_loss   cls_loss    l1_loss  Instances       Size
+2026-11-23 03:44:16,601 INFO                    all       1000       6000          1          1      0.995      0.995
+2026-11-23 03:44:17,082 INFO 
+      Epoch    GPU_mem   box_loss   cls_loss    l1_loss  Instances       Size
+2026-11-23 03:45:41,521 INFO                    all       1000       6000          1          1      0.995      0.995
+2026-11-23 03:45:42,064 INFO 
+      Epoch    GPU_mem   box_loss   cls_loss    l1_loss  Instances       Size
+2026-11-23 03:47:05,730 INFO                    all       1000       6000          1          1      0.995      0.995
+2026-11-23 03:47:06,216 INFO 
+      Epoch    GPU_mem   box_loss   cls_loss    l1_loss  Instances       Size
+2026-11-23 03:48:30,281 INFO                    all       1000       6000          1          1      0.995      0.995
+2026-11-23 03:48:31,035 INFO 
+      Epoch    GPU_mem   box_loss   cls_loss    l1_loss  Instances       Size
+2026-11-23 03:49:54,981 INFO                    all       1000       6000          1          1      0.995      0.995
+2026-11-23 03:49:55,452 INFO 
+      Epoch    GPU_mem   box_loss   cls_loss    l1_loss  Instances       Size
+2026-11-23 03:51:19,783 INFO                    all       1000       6000          1          1      0.995      0.995
+2026-11-23 03:51:20,255 INFO 
+      Epoch    GPU_mem   box_loss   cls_loss    l1_loss  Instances       Size
+2026-11-23 03:52:44,301 INFO                    all       1000       6000          1          1      0.995      0.995
+2026-11-23 03:52:44,782 INFO 
+      Epoch    GPU_mem   box_loss   cls_loss    l1_loss  Instances       Size
+2026-11-23 03:54:08,424 INFO                    all       1000       6000          1          1      0.995      0.995
+2026-11-23 03:54:08,931 INFO 
+      Epoch    GPU_mem   box_loss   cls_loss    l1_loss  Instances       Size
+2026-11-23 03:55:32,793 INFO                    all       1000       6000          1          1      0.995      0.995
+2026-11-23 03:55:33,494 INFO 
+      Epoch    GPU_mem   box_loss   cls_loss    l1_loss  Instances       Size
+2026-11-23 03:56:57,042 INFO                    all       1000       6000          1          1      0.995      0.995
+2026-11-23 03:56:57,045 INFO [34m[1mEarlyStopping: [0mTraining stopped early as no improvement observed in last 10 epochs. Best results observed at epoch 2, best model saved as best.pt.
+To update EarlyStopping(patience=10) pass a new patience value, i.e. `patience=300` or use `patience=0` to disable EarlyStopping.
+2026-11-23 03:56:57,523 INFO 
+12 epochs completed in 0.286 hours.
+2026-11-23 03:56:57,725 INFO Optimizer stripped from /workspace/ExperimentCode/experiments/formal_nano_full/weights/last.pt, 5.5MB
+2026-11-23 03:56:57,923 INFO Optimizer stripped from /workspace/ExperimentCode/experiments/formal_nano_full/weights/best.pt, 5.5MB
+2026-11-23 03:56:57,925 INFO 
+Validating /workspace/ExperimentCode/experiments/formal_nano_full/weights/best.pt...
+2026-11-23 03:56:57,933 INFO Ultralytics 8.4.216 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA RTX 4000 Ada Generation, 20019MiB)
+2026-11-23 03:56:58,458 INFO YOLO26n summary (fused): 121 layers, 2,390,950 parameters, 0 gradients, 5.4 GFLOPs
+2026-11-23 03:57:12,989 INFO                    all       1000       6000          1          1      0.995      0.995
+2026-11-23 03:57:12,991 INFO                    ATT       1000       1000          1          1      0.995      0.995
+2026-11-23 03:57:12,991 INFO                    ASI       1000       1000          1          1      0.995      0.995
+2026-11-23 03:57:12,991 INFO                    ALT       1000       1000          1          1      0.995      0.995
+2026-11-23 03:57:12,991 INFO                    HDG       1000       1000          1          1      0.995      0.995
+2026-11-23 03:57:12,991 INFO                     TC       1000       1000          1          1      0.995      0.995
+2026-11-23 03:57:12,991 INFO                    VSI       1000       1000          1          1      0.995      0.995
+2026-11-23 03:57:12,992 INFO Speed: 0.3ms preprocess, 9.6ms inference, 0.0ms loss, 0.8ms postprocess per image

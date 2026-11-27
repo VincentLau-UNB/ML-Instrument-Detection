@@ -1,0 +1,71 @@
+dataset:
+  format: ndjson
+  images_dir: /workspace/Dataset
+  source_ndjson: /workspace/Dataset/Dataset.ndjson
+  strict_image_inventory: true
+  width: 1280
+  height: 720
+  verify_images: 6
+sampling:
+  train_fraction: 1.0
+  val_fraction: 1.0
+  test_fraction: 1.0
+  sampling_seed: 42
+model:
+  weights: yolo26n.pt
+  strict_frozen_batchnorm: true
+training:
+  mode: full
+  device: 0
+  imgsz: 1280
+  rect: true
+  epochs: 40
+  patience: 10
+  batch: 16
+  workers: 4
+  amp: true
+  seed: 42
+  deterministic: true
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  cos_lr: true
+  warmup_epochs: 1.0
+  weight_decay: 0.0005
+  nbs: 64
+  multi_scale: 0.0
+  close_mosaic: 0
+  save_period: 10
+  train_metrics_enabled: false
+augmentation:
+  degrees: 0.0
+  translate: 0.0
+  scale: 0.0
+  shear: 0.0
+  perspective: 0.0
+  fliplr: 0.0
+  flipud: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  cutmix: 0.0
+  hsv_h: 0.0
+  hsv_s: 0.0
+  hsv_v: 0.1
+  extra:
+    enabled: false
+    brightness_contrast: 0.0
+    gaussian_blur: 0.0
+    gaussian_noise: 0.0
+    jpeg_compression: 0.0
+evaluation:
+  val_conf: 0.001
+  nms_iou: 0.7
+  plots: true
+  select_confidence: true
+  prediction_conf: 0.25
+  matching_iou: 0.5
+  failure_max_per_category: 20
+  analysis_batch: 8
+output:
+  root: /workspace/ExperimentCode/experiments
+_config_file: /workspace/ExperimentCode/configs/default.yaml

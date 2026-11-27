@@ -1,0 +1,90 @@
+{
+  "evaluated_at": "2026-11-23T07:30:25.647836+00:00",
+  "split": "test",
+  "checkpoint": "/workspace/ExperimentCode/experiments/formal_nano_full/weights/best.pt",
+  "standard_metrics": {
+    "metrics/precision(B)": 0.9999365367886642,
+    "metrics/recall(B)": 1.0,
+    "metrics/mAP50(B)": 0.995,
+    "metrics/mAP50-95(B)": 0.9949999999999998,
+    "fitness": 0.9949999999999998
+  },
+  "scalars": {
+    "precision": 0.9999365367886642,
+    "recall": 1.0,
+    "map50": 0.995,
+    "map75": 0.995,
+    "map50_95": 0.9949999999999998,
+    "f1_mean": 0.999968267121916
+  },
+  "per_class": [
+    {
+      "Class": "ATT",
+      "Images": 1000,
+      "Instances": 1000,
+      "Box-P": 1.0,
+      "Box-R": 1.0,
+      "Box-F1": 1.0,
+      "mAP50": 0.995,
+      "mAP75": 0.995,
+      "mAP50-95": 0.995
+    },
+    {
+      "Class": "ASI",
+      "Images": 1000,
+      "Instances": 1000,
+      "Box-P": 0.99991,
+      "Box-R": 1.0,
+      "Box-F1": 0.999955,
+      "mAP50": 0.995,
+      "mAP75": 0.995,
+      "mAP50-95": 0.995
+    },
+    {
+      "Class": "ALT",
+      "Images": 1000,
+      "Instances": 1000,
+      "Box-P": 0.99995,
+      "Box-R": 1.0,
+      "Box-F1": 0.999975,
+      "mAP50": 0.995,
+      "mAP75": 0.995,
+      "mAP50-95": 0.995
+    },
+    {
+      "Class": "HDG",
+      "Images": 1000,
+      "Instances": 1000,
+      "Box-P": 0.999921,
+      "Box-R": 1.0,
+      "Box-F1": 0.999961,
+      "mAP50": 0.995,
+      "mAP75": 0.995,
+      "mAP50-95": 0.995
+    },
+    {
+      "Class": "TC",
+      "Images": 1000,
+      "Instances": 1000,
+      "Box-P": 0.999936,
+      "Box-R": 1.0,
+      "Box-F1": 0.999968,
+      "mAP50": 0.995,
+      "mAP75": 0.995,
+      "mAP50-95": 0.995
+    },
+    {
+      "Class": "VSI",
+      "Images": 1000,
+      "Instances": 1000,
+      "Box-P": 0.999901,
+      "Box-R": 1.0,
+      "Box-F1": 0.999951,
+      "mAP50": 0.995,
+      "mAP75": 0.995,
+      "mAP50-95": 0.995
+    }
+  ],
+  "selected_confidence": null,
+  "note": "Ultralytics native detection metrics; these are not classification accuracy."
+}

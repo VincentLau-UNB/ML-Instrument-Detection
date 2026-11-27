@@ -1,0 +1,13 @@
+path: /workspace/Dataset
+train: .
+val: .
+test: .
+names:
+  0: ATT
+  1: ASI
+  2: ALT
+  3: HDG
+  4: TC
+  5: VSI
+nc: 6
+c172_ndjson: /workspace/ExperimentCode/experiments/formal_nano_full/dataset/sampled.ndjson

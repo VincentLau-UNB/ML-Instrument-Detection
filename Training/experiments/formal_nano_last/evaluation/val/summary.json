@@ -1,0 +1,95 @@
+{
+  "evaluated_at": "2026-11-26T03:24:59.809164+00:00",
+  "split": "val",
+  "checkpoint": "/workspace/ExperimentCode/experiments/formal_nano_last/weights/best.pt",
+  "standard_metrics": {
+    "metrics/precision(B)": 0.9998909489789541,
+    "metrics/recall(B)": 0.9999766834421565,
+    "metrics/mAP50(B)": 1.0,
+    "metrics/mAP50-95(B)": 1.0,
+    "fitness": 1.0
+  },
+  "scalars": {
+    "precision": 0.9998909489789541,
+    "recall": 0.9999766834421565,
+    "map50": 1.0,
+    "map75": 1.0,
+    "map50_95": 1.0,
+    "f1_mean": 0.9999338118224387
+  },
+  "per_class": [
+    {
+      "Class": "ATT",
+      "Images": 1000,
+      "Instances": 1000,
+      "Box-P": 0.999868,
+      "Box-R": 1.0,
+      "Box-F1": 0.999934,
+      "mAP50": 1.0,
+      "mAP75": 1.0,
+      "mAP50-95": 1.0
+    },
+    {
+      "Class": "ASI",
+      "Images": 1000,
+      "Instances": 1000,
+      "Box-P": 0.99987,
+      "Box-R": 1.0,
+      "Box-F1": 0.999935,
+      "mAP50": 1.0,
+      "mAP75": 1.0,
+      "mAP50-95": 1.0
+    },
+    {
+      "Class": "ALT",
+      "Images": 1000,
+      "Instances": 1000,
+      "Box-P": 1.0,
+      "Box-R": 0.99986,
+      "Box-F1": 0.99993,
+      "mAP50": 1.0,
+      "mAP75": 1.0,
+      "mAP50-95": 1.0
+    },
+    {
+      "Class": "HDG",
+      "Images": 1000,
+      "Instances": 1000,
+      "Box-P": 0.999868,
+      "Box-R": 1.0,
+      "Box-F1": 0.999934,
+      "mAP50": 1.0,
+      "mAP75": 1.0,
+      "mAP50-95": 1.0
+    },
+    {
+      "Class": "TC",
+      "Images": 1000,
+      "Instances": 1000,
+      "Box-P": 0.999877,
+      "Box-R": 1.0,
+      "Box-F1": 0.999939,
+      "mAP50": 1.0,
+      "mAP75": 1.0,
+      "mAP50-95": 1.0
+    },
+    {
+      "Class": "VSI",
+      "Images": 1000,
+      "Instances": 1000,
+      "Box-P": 0.999862,
+      "Box-R": 1.0,
+      "Box-F1": 0.999931,
+      "mAP50": 1.0,
+      "mAP75": 1.0,
+      "mAP50-95": 1.0
+    }
+  ],
+  "selected_confidence": {
+    "confidence": 0.8298298298298298,
+    "mean_f1_at_threshold": 0.9999381553029151,
+    "source": "Ultralytics validation F1-confidence curve; no additional inference",
+    "note": "Threshold is optimized on validation only. Do not tune it against Test."
+  },
+  "note": "Ultralytics native detection metrics; these are not classification accuracy."
+}

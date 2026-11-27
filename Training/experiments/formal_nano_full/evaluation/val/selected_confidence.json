@@ -1,0 +1,6 @@
+{
+  "confidence": 0.8298298298298298,
+  "mean_f1_at_threshold": 0.9999381553029151,
+  "source": "Ultralytics validation F1-confidence curve; no additional inference",
+  "note": "Threshold is optimized on validation only. Do not tune it against Test."
+}

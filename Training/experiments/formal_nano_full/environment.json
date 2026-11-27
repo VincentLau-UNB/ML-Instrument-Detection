@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-11-23T03:39:34.904192+00:00",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "torch": "2.8.0+cu128",
+  "cuda_available": true,
+  "cuda_version": "12.8",
+  "gpu": [
+    {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "total_vram_gib": 19.55
+    }
+  ],
+  "ultralytics": "8.4.216"
+}

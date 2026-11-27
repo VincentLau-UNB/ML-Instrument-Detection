@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-11-23T07:37:34.236287+00:00",
+  "split": "test",
+  "checkpoint": "/workspace/ExperimentCode/experiments/formal_nano_full/weights/best.pt",
+  "image_size": 1280,
+  "batch": 1,
+  "fp16": true,
+  "device": "0",
+  "confidence": 0.8298298298298298,
+  "nms_iou": 0.7,
+  "unique_images": 30,
+  "warmup_calls": 10,
+  "repeats": 3,
+  "elapsed": {
+    "samples": 90,
+    "mean_ms": 12.405040518044391,
+    "median_ms": 11.384441517293453,
+    "p95_ms": 17.59673033375293,
+    "min_ms": 11.04275300167501,
+    "max_ms": 18.890259962063283,
+    "fps_estimate_from_mean_latency": 80.61239288540803
+  },
+  "ultralytics_speed_mean_ms": {
+    "preprocess": 0.9176147383792946,
+    "inference": 9.573433167922,
+    "postprocess": 1.2278569920454174
+  },
+  "scope": "Sequential predecoded BGR CPU frame -> PyTorch/Ultralytics preprocessing, transfer, forward, NMS, result boxes transferred to CPU. Excludes PNG decoding, frame capture, C# interop and display. This is NOT cockpit end-to-end capture latency.",
+  "notes": "Run on final target hardware under realistic GPU load; FPS is 1000/mean latency for this sequential test, not measured application FPS."
+}

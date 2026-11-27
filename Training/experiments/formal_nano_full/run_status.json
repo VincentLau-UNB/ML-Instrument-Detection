@@ -1,0 +1,6 @@
+{
+  "status": "completed",
+  "finished_at": "2026-11-23T03:57:13.755328+00:00",
+  "elapsed_seconds": 1056.41,
+  "best_checkpoint": "/workspace/ExperimentCode/experiments/formal_nano_full/weights/best.pt"
+}
